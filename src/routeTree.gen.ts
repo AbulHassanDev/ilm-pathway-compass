@@ -10,9 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as CoursesRouteImport } from './routes/courses'
-import { Route as ExamsRouteImport } from './routes/exams'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as MyLearningRouteImport } from './routes/my-learning'
+import { Route as PracticeRouteImport } from './routes/practice'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as CoursesIndexRouteImport } from './routes/courses.index'
 import { Route as CoursesCourseRouteImport } from './routes/courses.$course'
+import { Route as ExamsIndexRouteImport } from './routes/exams.index'
 import { Route as ExamsExamRouteImport } from './routes/exams.$exam'
 import { Route as LearnCourseLessonRouteImport } from './routes/learn.$course.$lesson'
 
@@ -21,25 +25,45 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CoursesRoute = CoursesRouteImport.update({
-  id: '/courses',
-  path: '/courses',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ExamsRoute = ExamsRouteImport.update({
-  id: '/exams',
-  path: '/exams',
+const MyLearningRoute = MyLearningRouteImport.update({
+  id: '/my-learning',
+  path: '/my-learning',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PracticeRoute = PracticeRouteImport.update({
+  id: '/practice',
+  path: '/practice',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesIndexRoute = CoursesIndexRouteImport.update({
+  id: '/courses/',
+  path: '/courses/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CoursesCourseRoute = CoursesCourseRouteImport.update({
-  id: '/$course',
-  path: '/$course',
-  getParentRoute: () => CoursesRoute,
+  id: '/courses/$course',
+  path: '/courses/$course',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamsIndexRoute = ExamsIndexRouteImport.update({
+  id: '/exams/',
+  path: '/exams/',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ExamsExamRoute = ExamsExamRouteImport.update({
-  id: '/$exam',
-  path: '/$exam',
-  getParentRoute: () => ExamsRoute,
+  id: '/exams/$exam',
+  path: '/exams/$exam',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const LearnCourseLessonRoute = LearnCourseLessonRouteImport.update({
   id: '/learn/$course/$lesson',
@@ -49,60 +73,90 @@ const LearnCourseLessonRoute = LearnCourseLessonRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/courses': typeof CoursesRouteWithChildren
-  '/exams': typeof ExamsRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/my-learning': typeof MyLearningRoute
+  '/practice': typeof PracticeRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/courses/$course': typeof CoursesCourseRoute
   '/exams/$exam': typeof ExamsExamRoute
+  '/courses/': typeof CoursesIndexRoute
+  '/exams/': typeof ExamsIndexRoute
   '/learn/$course/$lesson': typeof LearnCourseLessonRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/courses': typeof CoursesRouteWithChildren
-  '/exams': typeof ExamsRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/my-learning': typeof MyLearningRoute
+  '/practice': typeof PracticeRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/courses/$course': typeof CoursesCourseRoute
   '/exams/$exam': typeof ExamsExamRoute
+  '/courses': typeof CoursesIndexRoute
+  '/exams': typeof ExamsIndexRoute
   '/learn/$course/$lesson': typeof LearnCourseLessonRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/courses': typeof CoursesRouteWithChildren
-  '/exams': typeof ExamsRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/my-learning': typeof MyLearningRoute
+  '/practice': typeof PracticeRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/courses/$course': typeof CoursesCourseRoute
   '/exams/$exam': typeof ExamsExamRoute
+  '/courses/': typeof CoursesIndexRoute
+  '/exams/': typeof ExamsIndexRoute
   '/learn/$course/$lesson': typeof LearnCourseLessonRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/courses'
-    | '/exams'
+    | '/auth'
+    | '/my-learning'
+    | '/practice'
+    | '/reset-password'
     | '/courses/$course'
     | '/exams/$exam'
+    | '/courses/'
+    | '/exams/'
     | '/learn/$course/$lesson'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/courses'
-    | '/exams'
+    | '/auth'
+    | '/my-learning'
+    | '/practice'
+    | '/reset-password'
     | '/courses/$course'
     | '/exams/$exam'
+    | '/courses'
+    | '/exams'
     | '/learn/$course/$lesson'
   id:
     | '__root__'
     | '/'
-    | '/courses'
-    | '/exams'
+    | '/auth'
+    | '/my-learning'
+    | '/practice'
+    | '/reset-password'
     | '/courses/$course'
     | '/exams/$exam'
+    | '/courses/'
+    | '/exams/'
     | '/learn/$course/$lesson'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  CoursesRoute: typeof CoursesRouteWithChildren
-  ExamsRoute: typeof ExamsRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  MyLearningRoute: typeof MyLearningRoute
+  PracticeRoute: typeof PracticeRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  CoursesCourseRoute: typeof CoursesCourseRoute
+  ExamsExamRoute: typeof ExamsExamRoute
+  CoursesIndexRoute: typeof CoursesIndexRoute
+  ExamsIndexRoute: typeof ExamsIndexRoute
   LearnCourseLessonRoute: typeof LearnCourseLessonRoute
 }
 
@@ -115,33 +169,61 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/courses': {
-      id: '/courses'
-      path: '/courses'
-      fullPath: '/courses'
-      preLoaderRoute: typeof CoursesRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/exams': {
-      id: '/exams'
-      path: '/exams'
-      fullPath: '/exams'
-      preLoaderRoute: typeof ExamsRouteImport
+    '/my-learning': {
+      id: '/my-learning'
+      path: '/my-learning'
+      fullPath: '/my-learning'
+      preLoaderRoute: typeof MyLearningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/practice': {
+      id: '/practice'
+      path: '/practice'
+      fullPath: '/practice'
+      preLoaderRoute: typeof PracticeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/': {
+      id: '/courses/'
+      path: '/courses'
+      fullPath: '/courses/'
+      preLoaderRoute: typeof CoursesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/courses/$course': {
       id: '/courses/$course'
-      path: '/$course'
+      path: '/courses/$course'
       fullPath: '/courses/$course'
       preLoaderRoute: typeof CoursesCourseRouteImport
-      parentRoute: typeof CoursesRoute
+      parentRoute: typeof rootRouteImport
+    }
+    '/exams/': {
+      id: '/exams/'
+      path: '/exams'
+      fullPath: '/exams/'
+      preLoaderRoute: typeof ExamsIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/exams/$exam': {
       id: '/exams/$exam'
-      path: '/$exam'
+      path: '/exams/$exam'
       fullPath: '/exams/$exam'
       preLoaderRoute: typeof ExamsExamRouteImport
-      parentRoute: typeof ExamsRoute
+      parentRoute: typeof rootRouteImport
     }
     '/learn/$course/$lesson': {
       id: '/learn/$course/$lesson'
@@ -153,31 +235,16 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface CoursesRouteChildren {
-  CoursesCourseRoute: typeof CoursesCourseRoute
-}
-
-const CoursesRouteChildren: CoursesRouteChildren = {
-  CoursesCourseRoute: CoursesCourseRoute,
-}
-
-const CoursesRouteWithChildren =
-  CoursesRoute._addFileChildren(CoursesRouteChildren)
-
-interface ExamsRouteChildren {
-  ExamsExamRoute: typeof ExamsExamRoute
-}
-
-const ExamsRouteChildren: ExamsRouteChildren = {
-  ExamsExamRoute: ExamsExamRoute,
-}
-
-const ExamsRouteWithChildren = ExamsRoute._addFileChildren(ExamsRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  CoursesRoute: CoursesRouteWithChildren,
-  ExamsRoute: ExamsRouteWithChildren,
+  AuthRoute: AuthRoute,
+  MyLearningRoute: MyLearningRoute,
+  PracticeRoute: PracticeRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  CoursesCourseRoute: CoursesCourseRoute,
+  ExamsExamRoute: ExamsExamRoute,
+  CoursesIndexRoute: CoursesIndexRoute,
+  ExamsIndexRoute: ExamsIndexRoute,
   LearnCourseLessonRoute: LearnCourseLessonRoute,
 }
 export const routeTree = rootRouteImport
