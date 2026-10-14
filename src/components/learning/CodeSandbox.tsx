@@ -1,0 +1,5 @@
+import { useState } from 'react';
+import { Play, RotateCcw } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+const initial='h1 {\n  color: green;\n  font-size: 32px;\n}\np {\n  line-height: 1.8;\n}';
+export function CodeSandbox(){const [css,setCss]=useState(initial);const [applied,setApplied]=useState(initial);return <section className="code-sandbox" id="code-example"><h2>CSS Example</h2><textarea aria-label="CSS example editor" value={css} onChange={e=>setCss(e.target.value)} spellCheck={false}/><div className="sandbox-tools"><Button onClick={()=>setApplied(css)}><Play/>Run example</Button><Button variant="outline" size="icon" title="Reset example" aria-label="Reset example" onClick={()=>{setCss(initial);setApplied(initial)}}><RotateCcw/></Button></div><iframe title="CSS example result" sandbox="" srcDoc={`<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><style>${applied.replace(/<\/style/gi,'')}</style></head><body><h1>Hello, IlmPath!</h1><p>A little practice goes a long way.</p></body></html>`}/></section>}
