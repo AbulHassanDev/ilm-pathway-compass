@@ -12,3 +12,8 @@
 - Use TanStack file routes for course and lesson URLs; keep lesson content in a shared browser-safe catalogue so search and sequential navigation use the same source.
 - Keep the learning workspace frontend-only until account or persistence functionality is requested; session progress must not imply permanent storage.
 - Express the W3Schools-style learning hierarchy through shared navigation and a responsive topic sidebar, with original branding and educational content.
+
+- Separate list routes from detail routes with file-route index naming, so detail pages do not render inside non-layout catalogue pages.
+- Use authenticated server functions and owner-scoped Cloud policies for durable learner records; signed-out lesson progress remains session-only.
+- Persist quiz attempts only through authenticated server scoring, with browser INSERT revoked, so learners cannot forge stored results.
+- Render editable CSS examples in a script-disabled, network-disabled sandbox iframe to isolate user input.

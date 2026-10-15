@@ -4,7 +4,15 @@
 - [x] Verify lesson navigation, search, practice, and mobile layout.
 
 ## Requirements correction
-- [ ] Add the initial W3Schools-style homepage with searchable learning paths.
-- [ ] Establish catalogue → course → module → lesson navigation and distinct exam paths.
-- [ ] Audit functional requirements and implement core learning and practice flows.
-- [ ] Verify homepage-to-lesson and practice flows; identify remaining requirements honestly.
+- [x] Add the initial W3Schools-style homepage with searchable learning paths.
+- [x] Establish catalogue → course → module → lesson navigation and distinct exam paths.
+- [x] Audit functional requirements and implement core learning and practice flows.
+- [x] Verify homepage-to-lesson and practice flows; identify remaining requirements honestly.
+
+## Verification blocker
+- [ ] Verify saved notes, bookmarks, profile and mock history with a real signed-in account — Cloud has no auth users; learner must sign up and confirm email.
+
+## Remaining specification scope
+- Official syllabus mapping, complete lesson content and past-paper source/year data require verified editorial material.
+- Draft/review/publish CMS, protected administrator controls/audit history, notifications and AI tutor are not implemented in this correction.
+- Question-level saving and full attempt replay remain outside the current lesson-bookmark and score-history implementation.

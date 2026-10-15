@@ -8,6 +8,13 @@
       "when": 1791628190565,
       "tag": "0000_learner_accounts_progress_practice",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792045420646,
+      "tag": "0001_protect_server_scored_attempts",
+      "breakpoints": true
     }
   ]
 }
