@@ -16,3 +16,8 @@
 - Official syllabus mapping, complete lesson content and past-paper source/year data require verified editorial material.
 - Draft/review/publish CMS, protected administrator controls/audit history, notifications and AI tutor are not implemented in this correction.
 - Question-level saving and full attempt replay remain outside the current lesson-bookmark and score-history implementation.
+
+## Complete course material
+- [ ] Expand CSS web development into a complete beginner-to-project curriculum.
+- [ ] Add topic-specific examples, exercises, solutions and reference material to the lesson reader.
+- [ ] Verify curriculum navigation, editable examples and practice coverage.
