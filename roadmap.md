@@ -23,4 +23,4 @@
 - [x] Verify curriculum navigation, editable examples and practice coverage.
 
 ## Remove web development
-- [ ] Remove web courses from navigation, homepage, catalogue and practice; verify exam subjects remain available.
+- [x] Remove web courses from navigation, homepage, catalogue and practice; verify exam subjects remain available.
