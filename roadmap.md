@@ -18,6 +18,6 @@
 - Question-level saving and full attempt replay remain outside the current lesson-bookmark and score-history implementation.
 
 ## Complete course material
-- [ ] Expand CSS web development into a complete beginner-to-project curriculum.
-- [ ] Add topic-specific examples, exercises, solutions and reference material to the lesson reader.
-- [ ] Verify curriculum navigation, editable examples and practice coverage.
+- [x] Expand CSS web development into a complete beginner-to-project curriculum.
+- [x] Add topic-specific examples, exercises, solutions and reference material to the lesson reader.
+- [x] Verify curriculum navigation, editable examples and practice coverage.
