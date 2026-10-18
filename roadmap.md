@@ -21,3 +21,6 @@
 - [x] Expand CSS web development into a complete beginner-to-project curriculum.
 - [x] Add topic-specific examples, exercises, solutions and reference material to the lesson reader.
 - [x] Verify curriculum navigation, editable examples and practice coverage.
+
+## Remove web development
+- [ ] Remove web courses from navigation, homepage, catalogue and practice; verify exam subjects remain available.
