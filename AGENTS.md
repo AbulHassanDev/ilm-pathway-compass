@@ -17,3 +17,5 @@
 - Use authenticated server functions and owner-scoped Cloud policies for durable learner records; signed-out lesson progress remains session-only.
 - Persist quiz attempts only through authenticated server scoring, with browser INSERT revoked, so learners cannot forge stored results.
 - Render editable CSS examples in a script-disabled, network-disabled sandbox iframe to isolate user input.
+
+- Keep full course content in dedicated browser-safe curriculum modules with optional sections, example markup, and exercises; the shared catalogue remains the source for navigation and quiz questions.
