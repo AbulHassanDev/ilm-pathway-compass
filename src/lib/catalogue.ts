@@ -1,5 +1,6 @@
 import { courses } from './learning';
 import { cssExamCourses } from './css-exam';
+import { allMcqs } from './mcq';
 export type ExamPath={slug:string;name:string;fullName:string;authority:string;jurisdiction:string;source:string;subjects:string[];description:string};
 export const examPaths:ExamPath[]=[
  {slug:'css',name:'CSS',fullName:'Central Superior Services',authority:'Federal Public Service Commission (FPSC)',jurisdiction:'Federal / Pakistan',source:'https://www.fpsc.gov.pk/',subjects:cssExamCourses.map(c=>c.slug),description:'All six compulsory CSS papers (600 marks): English Essay, Précis & Composition, General Science & Ability, Current Affairs, Pakistan Affairs and Islamic Studies.'},
