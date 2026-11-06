@@ -24,3 +24,9 @@
 
 ## Remove web development
 - [x] Remove web courses from navigation, homepage, catalogue and practice; verify exam subjects remain available.
+
+## Complete CSS MCQ banks
+- [ ] Author 500 MCQs for each of the six compulsory CSS subjects (3,000 total), organised by topic.
+- [ ] Merge the MCQ bank into the practice area: topic-wise practice with pagination and a 25-question timed mock.
+- [ ] Score attempts server-side over the answered set; keep stored attempts consistent.
+- [ ] Add catalogue tests for bank size, unique ids and valid answers; verify the practice page in the browser.
