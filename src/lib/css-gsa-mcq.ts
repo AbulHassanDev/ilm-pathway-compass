@@ -318,13 +318,24 @@ Artificial satellite|An artificial satellite is a human-made object placed in or
 ];
 
 function makeQuestion(id: string, module: GsaQuestion['module'], topic: string, question: string, options: string[], answer: number, explanation: string): GsaQuestion {
-  return { id, course: 'css-general-science', subject: 'General Science & Ability', module, topic, difficulty: 'Foundation', source: 'IlmPath original practice', year: null, question, options, answer, explanation };
+  return { id: `css-general-science/${id}`, course: 'css-general-science', subject: 'General Science & Ability', module, topic, difficulty: 'Foundation', source: 'IlmPath original practice', year: null, question, options, answer, explanation };
 }
 
 function fourChoices<T>(correct: T, distractors: T[], position: number): { options: T[]; answer: number } {
-  const options: T[] = [];
-  let distractorIndex = 0;
-  for (let slot = 0; slot < 4; slot += 1) options.push(slot === position ? correct : distractors[distractorIndex++] as T);
+  const options: T[] = [correct];
+  for (const candidate of distractors) {
+    if (options.every((option) => String(option) !== String(candidate))) options.push(candidate);
+    if (options.length === 4) break;
+  }
+  let fallback = 1;
+  while (options.length < 4) {
+    const candidate = (typeof correct === 'number' ? correct + 1000 + fallback : `Alternative ${fallback}`) as T;
+    if (options.every((option) => String(option) !== String(candidate))) options.push(candidate);
+    fallback += 1;
+  }
+  const correctIndex = options.indexOf(correct);
+  options.splice(correctIndex, 1);
+  options.splice(position, 0, correct);
   return { options, answer: position };
 }
 
