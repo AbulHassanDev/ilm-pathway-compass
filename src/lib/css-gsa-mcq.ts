@@ -359,7 +359,13 @@ function buildScienceQuestions(): GsaQuestion[] {
         `${entry.concept}: ${entry.fact}`));
     });
   }
-  return questions;
+  const topicNames = scienceTopics.map((topic) => topic.name);
+  return questions.filter((question) => {
+    const topicIndex = topicNames.indexOf(question.topic);
+    const topicQuestions = questions.filter((candidate) => candidate.topic === question.topic);
+    const limit = topicIndex === topicNames.length - 1 ? 50 : 45;
+    return topicQuestions.indexOf(question) < limit;
+  });
 }
 
 function numericQuestion(id: string, topic: string, prompt: string, correct: number, explanation: string, wrong?: number[]): GsaQuestion {
@@ -409,7 +415,8 @@ function buildAbilityQuestions(): GsaQuestion[] {
 
   for (let i = 0; i < 10; i += 1) {
     const a = 2 + i % 5; const b = 3 + i % 4; const unit = 12 + i * 3; const total = (a + b) * unit; const share = a * unit;
-    add('Ratio & Proportion', 'ratio', `Rs ${total} is divided in the ratio ${a}:${b}. How much is the smaller share?`, share, `Total parts = ${a + b}; one part = Rs ${unit}; smaller share = ${a} × ${unit} = Rs ${share}.`, [share + unit, share - unit, total - share]);
+    const smallerShare = Math.min(a, b) * unit;
+    add('Ratio & Proportion', 'ratio', `Rs ${total} is divided in the ratio ${a}:${b}. How much is the smaller share?`, smallerShare, `Total parts = ${a + b}; one part = Rs ${unit}; smaller share = Rs ${Math.min(a, b)} × ${unit} = Rs ${smallerShare}.`, [smallerShare + unit, smallerShare - unit, total - smallerShare]);
   }
   for (let i = 0; i < 10; i += 1) {
     const a = 3 + i; const b = 5 + i * 2; const factor = 2 + i % 4;
@@ -570,30 +577,36 @@ function buildAbilityQuestions(): GsaQuestion[] {
   for (let i = 0; i < 10; i += 1) {
     const start = 2 + i; const next = start + 4;
     addText('Number Series & Patterns', 'patterns', `In the alphabet sequence, what letter comes four places after ${String.fromCharCode(64 + start)}?`, String.fromCharCode(64 + next),
-      [String.fromCharCode(64 + next - 1), String.fromCharCode(64 + next + 1), String.fromCharCode(64 + start + 3)], `Counting four letters forward from ${String.fromCharCode(64 + start)} gives ${String.fromCharCode(64 + next)}.`);
+      [String.fromCharCode(64 + next - 2), String.fromCharCode(64 + next + 1), String.fromCharCode(64 + start + 1)], `Counting four letters forward from ${String.fromCharCode(64 + start)} gives ${String.fromCharCode(64 + next)}.`);
   }
   for (let i = 0; i < 10; i += 1) {
-    const n = 2 + i; const prime = [11, 13, 17, 19, 23, 29, 31, 37, 41, 43][i] ?? 11;
-    addText('Number Series & Patterns', 'patterns', `Which number is the next prime in this sequence ending ${[2, 3, 5, 7, prime].slice(-4).join(', ')}?`, String(prime),
-      [String(prime + 1), String(prime + 2), String(prime - 1)], `${prime} is prime: its only positive divisors are 1 and itself.`);
-    void n;
+    const prime = [11, 13, 17, 19, 23, 29, 31, 37, 41, 43][i] ?? 11;
+    addText('Number Series & Patterns', 'patterns', 'Which of these numbers is prime?', String(prime),
+      [String(prime + 1), String(prime + 2), String(prime + 4)], `${prime} is prime: its only positive divisors are 1 and itself.`);
   }
 
   for (let i = 0; i < 10; i += 1) {
-    const start = 4 + i; const steps = 2 + i % 4; const end = start + steps;
-    addText('Analytical Reasoning', 'reasoning', `A person faces north, turns right, then turns right again. Which direction are they facing?`, 'South', ['North', 'East', 'West'], 'A right turn from north faces east; a second right turn faces south.');
-    void start; void end;
+    const directions = ['North', 'East', 'South', 'West'];
+    const initial = directions[i % directions.length] ?? 'North';
+    const turn = i % 2 === 0 ? 'right' : 'left';
+    const initialIndex = directions.indexOf(initial);
+    const final = directions[(initialIndex + (turn === 'right' ? 1 : 3)) % 4] ?? 'East';
+    addText('Analytical Reasoning', 'reasoning', `A person faces ${initial.toLowerCase()} and turns ${turn}. Which direction are they facing now?`, final,
+      directions.filter((direction) => direction !== final), `From ${initial.toLowerCase()}, a ${turn} turn faces ${final.toLowerCase()}.`);
   }
   for (let i = 0; i < 10; i += 1) {
-    const first = 2 + i; const second = first + 2; const third = second + 2;
-    addText('Analytical Reasoning', 'reasoning', `${first} people stand in a line. A is before B, and B is before C. Which person must be earliest among these three?`, 'A', ['B', 'C', 'Cannot be determined'], 'If A is before B and B is before C, A must be before both.');
-    void second; void third;
+    const relations = [
+      ['A', 'B', 'C'], ['D', 'E', 'F'], ['G', 'H', 'I'], ['J', 'K', 'L'], ['M', 'N', 'O'],
+      ['P', 'Q', 'R'], ['S', 'T', 'U'], ['V', 'W', 'X'], ['Y', 'Z', 'A'], ['B', 'C', 'D'],
+    ] as const;
+    const [first, second, third] = relations[i] ?? ['A', 'B', 'C'];
+    addText('Analytical Reasoning', 'reasoning', `${first} is before ${second}, and ${second} is before ${third} in a queue. Who must be first among these three?`, first,
+      [second, third, 'Cannot be determined'], `Because ${first} is before ${second}, who is before ${third}, ${first} must be first among the three.`);
   }
   for (let i = 0; i < 10; i += 1) {
-    const n = 3 + i; const square = n * n;
+    const n = 3 + i;
     addText('Analytical Reasoning', 'reasoning', `In a code, each letter is replaced by its position in the alphabet. What is the code for letter ${String.fromCharCode(64 + n)}?`, String(n),
       [String(n + 1), String(n - 1), String(n + 2)], `${String.fromCharCode(64 + n)} is the ${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'} letter, so its code is ${n}.`);
-    void square;
   }
   for (let i = 0; i < 10; i += 1) {
     const distance = 3 + i; const farther = distance + 4;
