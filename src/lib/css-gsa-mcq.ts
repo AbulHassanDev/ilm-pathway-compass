@@ -363,7 +363,7 @@ function buildScienceQuestions(): GsaQuestion[] {
   return questions.filter((question) => {
     const topicIndex = topicNames.indexOf(question.topic);
     const topicQuestions = questions.filter((candidate) => candidate.topic === question.topic);
-    const limit = topicIndex === topicNames.length - 1 ? 50 : 45;
+    const limit = topicIndex === topicNames.length - 1 ? 40 : 46;
     return topicQuestions.indexOf(question) < limit;
   });
 }
