@@ -19,3 +19,4 @@
 - Render editable CSS examples in a script-disabled, network-disabled sandbox iframe to isolate user input.
 
 - Keep full course content in dedicated browser-safe curriculum modules with optional sections, example markup, and exercises; the shared catalogue remains the source for navigation and quiz questions.
+- Keep large exam MCQ banks in dedicated browser-safe modules and merge them through the shared catalogue so practice and server scoring use the same question source.
