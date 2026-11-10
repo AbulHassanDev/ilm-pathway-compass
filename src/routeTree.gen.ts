@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as MyLearningRouteImport } from './routes/my-learning'
-import { Route as PracticeRouteImport } from './routes/practice'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as CoursesIndexRouteImport } from './routes/courses.index'
 import { Route as CoursesCourseRouteImport } from './routes/courses.$course'
@@ -33,11 +32,6 @@ const AuthRoute = AuthRouteImport.update({
 const MyLearningRoute = MyLearningRouteImport.update({
   id: '/my-learning',
   path: '/my-learning',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PracticeRoute = PracticeRouteImport.update({
-  id: '/practice',
-  path: '/practice',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -75,7 +69,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/my-learning': typeof MyLearningRoute
-  '/practice': typeof PracticeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/courses/$course': typeof CoursesCourseRoute
   '/exams/$exam': typeof ExamsExamRoute
@@ -87,7 +80,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/my-learning': typeof MyLearningRoute
-  '/practice': typeof PracticeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/courses/$course': typeof CoursesCourseRoute
   '/exams/$exam': typeof ExamsExamRoute
@@ -100,7 +92,6 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/my-learning': typeof MyLearningRoute
-  '/practice': typeof PracticeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/courses/$course': typeof CoursesCourseRoute
   '/exams/$exam': typeof ExamsExamRoute
@@ -114,7 +105,6 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/my-learning'
-    | '/practice'
     | '/reset-password'
     | '/courses/$course'
     | '/exams/$exam'
@@ -126,7 +116,6 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/my-learning'
-    | '/practice'
     | '/reset-password'
     | '/courses/$course'
     | '/exams/$exam'
@@ -138,7 +127,6 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/my-learning'
-    | '/practice'
     | '/reset-password'
     | '/courses/$course'
     | '/exams/$exam'
@@ -151,7 +139,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
   MyLearningRoute: typeof MyLearningRoute
-  PracticeRoute: typeof PracticeRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   CoursesCourseRoute: typeof CoursesCourseRoute
   ExamsExamRoute: typeof ExamsExamRoute
@@ -181,13 +168,6 @@ declare module '@tanstack/react-router' {
       path: '/my-learning'
       fullPath: '/my-learning'
       preLoaderRoute: typeof MyLearningRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/practice': {
-      id: '/practice'
-      path: '/practice'
-      fullPath: '/practice'
-      preLoaderRoute: typeof PracticeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -239,7 +219,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
   MyLearningRoute: MyLearningRoute,
-  PracticeRoute: PracticeRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   CoursesCourseRoute: CoursesCourseRoute,
   ExamsExamRoute: ExamsExamRoute,
