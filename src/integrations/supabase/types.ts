@@ -23,6 +23,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -58,6 +59,7 @@ export type Database = {
           user_id: string
           visited_at: string
         }
+        ComputedFields: never
         Insert: {
           bookmarked?: boolean
           completed?: boolean
@@ -92,6 +94,7 @@ export type Database = {
           preferred_exam: string
           study_preferences: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string
@@ -110,7 +113,7 @@ export type Database = {
       }
       quiz_attempts: {
         Row: {
-          answers: Json
+          answers: NonNullable<Json>
           course_slug: string
           id: string
           score: number
@@ -118,8 +121,9 @@ export type Database = {
           total: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          answers?: Json
+          answers?: NonNullable<Json>
           course_slug: string
           id?: string
           score?: number
@@ -128,7 +132,7 @@ export type Database = {
           user_id: string
         }
         Update: {
-          answers?: Json
+          answers?: NonNullable<Json>
           course_slug?: string
           id?: string
           score?: number
