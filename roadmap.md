@@ -28,7 +28,7 @@
 ## CSS General Science & Ability MCQs
 - [x] Add exactly 500 original practice MCQs for the General Science module and 500 for the General Ability module.
 - [x] Integrate module/topic filtering, pagination and selected-question scoring.
-- [ ] Verify the CSS practice flow in the browser.
+- [x] Verify CSS module/topic filters and pagination in the browser.
 
 ## Complete CSS MCQ banks
 - [ ] Author 500 MCQs for each of the six compulsory CSS subjects (3,000 total), organised by topic.

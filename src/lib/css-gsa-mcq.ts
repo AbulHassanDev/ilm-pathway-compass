@@ -524,8 +524,9 @@ function buildAbilityQuestions(): GsaQuestion[] {
     add('Data & Probability', 'data', `Find the mean of ${values.join(', ')}.`, mean, `The total is ${values.reduce((sum, value) => sum + value, 0)}; divide by 4 to get ${mean}.`, [mean + 2, mean - 2, mean + 4]);
   }
   for (let i = 0; i < 10; i += 1) {
-    const values = [3 + i, 7 + i, 11 + i, 15 + i, 19 + i].sort((a, b) => a - b); const median = values[2];
-    add('Data & Probability', 'data', `What is the median of ${values.join(', ')}?`, median, `The five values are ordered; the middle (third) value is ${median}.`, [median - 2, median + 2, values[4]]);
+    const values = [3 + i, 7 + i, 11 + i, 15 + i, 19 + i].sort((a, b) => a - b); const median = values[Math.floor(values.length / 2)] ?? 0;
+    const largestValue = values[values.length - 1] ?? 0;
+    add('Data & Probability', 'data', `What is the median of ${values.join(', ')}?`, median, `The five values are ordered; the middle (third) value is ${median}.`, [median - 2, median + 2, largestValue]);
   }
   for (let i = 0; i < 10; i += 1) {
     const mode = 2 + i; const values = [mode, mode + 1, mode, mode + 2, mode, mode + 3];
@@ -558,7 +559,7 @@ function buildAbilityQuestions(): GsaQuestion[] {
     add('Speed, Time & Work', 'speed-work', `${rate} workers finish a task in ${days} days. At the same rate, how many worker-days does the task require?`, work, `Total work = ${rate} × ${days} = ${work} worker-days.`, [work + rate, work - days, rate + days]);
   }
   for (let i = 0; i < 10; i += 1) {
-    const hours = 2 + i % 6; const minutes = hours * 60;
+    const hours = i + 1; const minutes = hours * 60;
     add('Speed, Time & Work', 'speed-work', `Convert ${hours} hours to minutes.`, minutes, `One hour is 60 minutes; ${hours} × 60 = ${minutes} minutes.`, [minutes + 30, minutes - 30, hours * 100]);
   }
 
@@ -567,8 +568,8 @@ function buildAbilityQuestions(): GsaQuestion[] {
     add('Number Series & Patterns', 'patterns', `Find the next term: ${first}, ${first + step}, ${first + 2 * step}, ${first + 3 * step}, …`, next, `The sequence increases by ${step} each time; next term = ${first + 3 * step} + ${step} = ${next}.`, [next + step, next - step, next + 1]);
   }
   for (let i = 0; i < 10; i += 1) {
-    const first = 2 + i % 4; const multiplier = 2 + i % 3; const terms = [first, first * multiplier, first * multiplier ** 2]; const next = first * multiplier ** 3;
-    add('Number Series & Patterns', 'patterns', `Find the next term: ${terms.join(', ')}, …`, next, `Each term is multiplied by ${multiplier}; ${terms[2]} × ${multiplier} = ${next}.`, [next + multiplier, next - multiplier, terms[2] + multiplier]);
+    const first = 2 + i % 4; const multiplier = 2 + i % 3; const terms = [first, first * multiplier, first * multiplier ** 2]; const third = terms[2] ?? first; const next = first * multiplier ** 3;
+    add('Number Series & Patterns', 'patterns', `Find the next term: ${terms.join(', ')}, …`, next, `Each term is multiplied by ${multiplier}; ${third} × ${multiplier} = ${next}.`, [next + multiplier, next - multiplier, third + multiplier]);
   }
   for (let i = 0; i < 10; i += 1) {
     const n = 4 + i; const next = (n + 1) ** 2;
@@ -581,18 +582,21 @@ function buildAbilityQuestions(): GsaQuestion[] {
   }
   for (let i = 0; i < 10; i += 1) {
     const prime = [11, 13, 17, 19, 23, 29, 31, 37, 41, 43][i] ?? 11;
-    addText('Number Series & Patterns', 'patterns', 'Which of these numbers is prime?', String(prime),
-      [String(prime + 1), String(prime + 2), String(prime + 4)], `${prime} is prime: its only positive divisors are 1 and itself.`);
+    const candidates = [prime, prime * 2, prime * 3, prime + 1].sort((a, b) => a - b);
+    addText('Number Series & Patterns', 'patterns', `Which of these numbers is prime: ${candidates.join(', ')}?`, String(prime),
+      candidates.filter((candidate) => candidate !== prime).map(String), `${prime} is prime: its only positive divisors are 1 and itself.`);
   }
 
   for (let i = 0; i < 10; i += 1) {
     const directions = ['North', 'East', 'South', 'West'];
     const initial = directions[i % directions.length] ?? 'North';
+    const turnCount = (i % 3) + 1;
     const turn = i % 2 === 0 ? 'right' : 'left';
     const initialIndex = directions.indexOf(initial);
-    const final = directions[(initialIndex + (turn === 'right' ? 1 : 3)) % 4] ?? 'East';
-    addText('Analytical Reasoning', 'reasoning', `A person faces ${initial.toLowerCase()} and turns ${turn}. Which direction are they facing now?`, final,
-      directions.filter((direction) => direction !== final), `From ${initial.toLowerCase()}, a ${turn} turn faces ${final.toLowerCase()}.`);
+    const finalIndex = ((initialIndex + turnCount * (turn === 'right' ? 1 : 3)) % 4 + 4) % 4;
+    const final = directions[finalIndex] ?? 'East';
+    addText('Analytical Reasoning', 'reasoning', `A person faces ${initial.toLowerCase()} and turns ${turn} ${turnCount} ${turnCount === 1 ? 'time' : 'times'}. Which direction are they facing now?`, final,
+      directions.filter((direction) => direction !== final), `Each ${turn} turn rotates 90°; after ${turnCount} turn${turnCount === 1 ? '' : 's'} from ${initial.toLowerCase()}, the person faces ${final.toLowerCase()}.`);
   }
   for (let i = 0; i < 10; i += 1) {
     const relations = [

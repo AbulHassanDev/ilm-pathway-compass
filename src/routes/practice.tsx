@@ -8,7 +8,7 @@ import { allCourses, questionBank, scorePractice, examPaths } from '@/lib/catalo
 import { submitPractice } from '@/lib/learner.functions';
 import { pageHead } from '@/lib/seo';
 
-type Search = { subject?: string; mode?: string; exam?: string };
+type Search = { subject?: string | undefined; mode?: string | undefined; exam?: string | undefined };
 type PracticeQuestion = ReturnType<typeof questionBank>[number];
 const PAGE_SIZE = 10;
 const MOCK_SIZE = 25;
