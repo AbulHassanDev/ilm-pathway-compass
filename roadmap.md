@@ -35,3 +35,8 @@
 - [ ] Merge the MCQ bank into the practice area: topic-wise practice with pagination and a 25-question timed mock.
 - [ ] Score attempts server-side over the answered set; keep stored attempts consistent.
 - [ ] Add catalogue tests for bank size, unique ids and valid answers; verify the practice page in the browser.
+
+## CSS Current Affairs FAQs
+- [x] Add 100 original question-and-answer entries across ten syllabus-aligned topics.
+- [x] Render accessible expandable FAQs in the Current Affairs lesson with official references.
+- [x] Verify the entry count, answers, mobile layout and lesson route.
