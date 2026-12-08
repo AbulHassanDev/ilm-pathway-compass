@@ -40,3 +40,9 @@
 - [x] Add 300 original question-and-answer entries across thirty syllabus-aligned topics.
 - [x] Render accessible expandable FAQs in the Current Affairs lesson with official references.
 - [x] Verify the entry count, answers, mobile layout and lesson route.
+
+## Account-backed Current Affairs FAQ progress
+- [ ] Store reviewed FAQ IDs on the learner’s owner-scoped lesson-progress record.
+- [ ] Add review controls, a progress count and a resume action for the next unread FAQ.
+- [ ] Keep signed-out progress session-only and provide a clear sign-in path to save it.
+- [ ] Verify signed-in save/reload/resume, mobile display and progress validation.

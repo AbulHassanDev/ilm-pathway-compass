@@ -14,7 +14,7 @@
 - Express the W3Schools-style learning hierarchy through shared navigation and a responsive topic sidebar, with original branding and educational content.
 
 - Separate list routes from detail routes with file-route index naming, so detail pages do not render inside non-layout catalogue pages.
-- Use authenticated server functions and owner-scoped Cloud policies for durable learner records; signed-out lesson progress remains session-only.
+- Use authenticated server functions and owner-scoped Cloud policies for durable learner records; store FAQ review IDs on `lesson_progress` to reuse its per-lesson ownership boundary, while signed-out progress remains session-only.
 - Persist quiz attempts only through authenticated server scoring, with browser INSERT revoked, so learners cannot forge stored results.
 - Render editable CSS examples in a script-disabled, network-disabled sandbox iframe to isolate user input.
 
